@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Rentable</title>
+    <!-- Enlace al archivo de estilos CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+
+        <!-- Pantalla de Inicio de Sesión -->
+        <div id="login-screen" class="screen active">
+            <h1>Taller Rentable</h1>
+            <p>Convierte tu arte en un negocio sostenible.</p>
+            <button id="login-btn" class="google-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 0 18 18" width="18"><path d="M16.51 8.25H9.4v3.34h3.97c-.16 1.11-.64 2.04-1.39 2.73-.97.83-2.34 1.34-4.13 1.34-3.14 0-5.7-2.54-5.7-5.68s2.56-5.68 5.7-5.68c1.83 0 3.16.74 3.9 1.45l2.43-2.38C14.47.88 12.18 0 9.4 0 4.22 0 0 4.19 0 9.32s4.22 9.32 9.4 9.32c5.29 0 9.08-3.75 9.08-9.08 0-.52-.05-.98-.17-1.39z" fill="#4285f4"></path></svg>
+                Continuar con Google
+            </button>
+        </div>
+
+        <!-- Pantalla Principal (Contenedora) -->
+        <div id="main-screen" class="screen">
+            <div id="main-content">
+                <div id="project-list-view" class="list-view"></div>
+                <div id="material-list-view" class="list-view" style="display: none;"></div>
+                <div id="profile-view" style="display: none;">
+                    <div class="form-group">
+                        <label for="user-cost-hour">Costo Mano de Obra (S/ por hora)</label>
+                        <input type="number" id="user-cost-hour" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-profit-fixed">Ganancia Deseada (%)</label>
+                        <input type="number" id="user-profit-fixed" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-indirect-costs">Costos Indirectos (%)</label>
+                        <input type="number" id="user-indirect-costs" step="1" placeholder="Ej: 10% del costo (materiales + mano de obra)">
+                    </div>
+                    <button class="btn btn-primary" id="save-profile-btn">Guardar Perfil</button>
+                </div>
+            </div>
+
+            <button id="fab" class="fab">+</button>
+
+            <nav class="bottom-nav">
+                <button class="nav-tab active" data-target="project-list-view">
+                    📋<span class="tab-label">Proyectos</span>
+                </button>
+                <button class="nav-tab" data-target="material-list-view">
+                    📦<span class="tab-label">Materiales</span>
+                </button>
+                <button class="nav-tab" data-target="profile-view">
+                    👤<span class="tab-label">Mi Perfil</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Pantalla de Detalle del Proyecto -->
+        <div id="detail-screen" class="screen">
+            <div class="header">
+                <button class="back-button" data-action="go-back-main">←</button>
+                <h1>Detalle del Proyecto</h1>
+                <button class="btn-edit" data-action="edit-current-project">Editar</button>
+            </div>
+            <div class="screen-content">
+                <div class="detail-header">
+                    <h2 id="detail-project-name"></h2>
+                    <p id="detail-project-time"></p>
+                </div>
+                
+                <div class="detail-section rentabilidad-analysis">
+                    <h3>Análisis de Rentabilidad</h3>
+                    <div id="analysis-content"></div>
+                    <div class="final-price">
+                        <h4>Precio de Venta Sugerido</h4>
+                        <p id="final-sale-price">S/ 0.00</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Materiales del Proyecto</h3>
+                    <div id="project-materials-list"></div>
+                    <button class="add-material-to-project-btn" data-action="show-add-material-form">+ Añadir Material al Proyecto</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Formularios (Contenedora) -->
+        <div id="form-screen" class="screen">
+            <div class="header">
+                <button class="back-button" data-action="go-back">←</button>
+                <h1 id="form-title"></h1>
+                <div></div> <!-- Placeholder for alignment -->
+            </div>
+
+            <div class="screen-content">
+                <!-- Formulario para Nuevo/Editar Material -->
+                <form id="material-form" style="display: none;">
+                    <input type="hidden" id="material-id">
+                    <div class="form-group">
+                        <label for="material-name">Nombre del Material</label>
+                        <input type="text" id="material-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="material-price">Precio Pagado (S/)</label>
+                        <input type="number" id="material-price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="material-package-size">Tamaño del Paquete</label>
+                        <input type="number" id="material-package-size" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="material-unit">Unidad</label>
+                        <select id="material-unit" required>
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="litro">litro</option>
+                            <option value="ml">ml</option>
+                            <option value="unidad">unidad</option>
+                            <option value="metro">metro</option>
+                            <option value="cm">cm</option>
+                            <option value="pliego">pliego</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Material</button>
+                        <button type="button" id="delete-material-btn" class="btn btn-danger" style="display: none;">Eliminar Material</button>
+                    </div>
+                </form>
+
+                <!-- Formulario para Nuevo/Editar Proyecto -->
+                <form id="project-form" style="display: none;">
+                    <input type="hidden" id="project-id">
+                    <div class="form-group">
+                        <label for="project-name">Nombre del Proyecto</label>
+                        <input type="text" id="project-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-time">Tiempo Estimado (horas)</label>
+                        <input type="number" id="project-time" step="0.5" required>
+                    </div>
+                     <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Proyecto</button>
+                        <button type="button" id="delete-project-btn" class="btn btn-danger" style="display: none;">Eliminar Proyecto</button>
+                    </div>
+                </form>
+                
+                <!-- Formulario para Añadir Material a Proyecto -->
+                <form id="add-material-to-project-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="amp-material-select">Seleccionar Material</label>
+                        <select id="amp-material-select" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amp-quantity">Cantidad Usada</label>
+                        <div>
+                            <input type="number" id="amp-quantity" step="0.01" required style="width: 70%; display: inline-block;">
+                            <span id="amp-unit-display" class="unit-display"></span>
+                        </div>
+                    </div>
+                     <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Añadir al Proyecto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
